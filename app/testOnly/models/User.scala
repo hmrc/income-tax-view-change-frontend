@@ -24,10 +24,8 @@ case class User(nino: Nino, isAgent: Boolean)
 
 object User {
   private val ninoNonEmptyMapping: Mapping[Nino] = {
-
-    // TODO: remove usage of .head
     text.verifying("You must supply a valid Nino", nino => {
-      Nino.isValid(nino.split(" ").head)
+      Nino.isValid(nino.split(" ").headOption.getOrElse(""))
     }).transform[Nino](Nino(_), _.value)
   }
 
@@ -107,7 +105,7 @@ object PostedUser {
       activeSoleTrader,
       activeUkProperty,
       activeForeignProperty,
-      ceasedBusinesses, 
+      ceasedBusinesses,
       latentBusinessYear1,
       latentBusinessYear2,
       latestCalculationReason,
