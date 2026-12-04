@@ -113,7 +113,6 @@ object FeatureSwitchName extends Logging {
       MortgageEvidence,
       NoIncomeSourcesRedirect,
       StoodOverCharges,
-      InterstitialPage,
       // Switches used only by the dedicated frontends
       DisplayBusinessStartDate,
       HideBusinessName,
