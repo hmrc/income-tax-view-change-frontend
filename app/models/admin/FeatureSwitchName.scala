@@ -59,8 +59,6 @@ object FeatureSwitchName extends Logging {
       JsSuccess(NoIncomeSourcesRedirect)
     case JsString(StoodOverCharges.name) =>
       JsSuccess(StoodOverCharges)
-    case JsString(InterstitialPage.name) =>
-      JsSuccess(InterstitialPage)
     // Switches used only by the dedicated frontends (see note at the bottom of this file)
     case JsString(DisplayBusinessStartDate.name) =>
       JsSuccess(DisplayBusinessStartDate)
@@ -188,11 +186,6 @@ case object NoIncomeSourcesRedirect extends FeatureSwitchName {
 case object StoodOverCharges extends FeatureSwitchName {
   override val name: String = "stood-over-charges"
   override val toString: String = "Stood Over Charges"
-}
-
-case object InterstitialPage extends FeatureSwitchName {
-  override val name: String = "interstitial-page"
-  override val toString: String = "Interstitial Page"
 }
 
 // The switches below are NOT read by this service anymore. They are read by the dedicated
