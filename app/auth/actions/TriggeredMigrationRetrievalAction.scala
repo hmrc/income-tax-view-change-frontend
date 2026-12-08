@@ -128,7 +128,10 @@ class TriggeredMigrationRetrievalAction @Inject()(
           case Some(status) if status.itsaStatusDetails.exists(_.exists(_.isMandatedOrVoluntary)) => Future(Right(true))
           case Some(status) if status.itsaStatusDetails.exists(_.exists(!_.isMandatedOrVoluntary)) => Future(Right(false))
           case _ => itsaStatusList.find(_.taxYear == dateService.getCurrentTaxYear.nextYear.shortenTaxYearEnd) match {
-            case Some(_) => redirectBasedOnUser
+            case Some(_) => {
+              logger.warn("Error retrieving ITSA status - look out for potential loop [ITVC FE]")
+              redirectBasedOnUser
+            }
             case _ => Future(Left(showErrorPageBasedOnContext(user, "Error retrieving ITSA status during triggered migration retrieval - no current or next year status found")))
           }
         }
