@@ -53,7 +53,6 @@ class FeatureSwitchingSpec extends TestSupport with MockitoSugar {
     MortgageEvidence,
     NoIncomeSourcesRedirect,
     StoodOverCharges,
-    InterstitialPage,
     DisplayBusinessStartDate,
     HideBusinessName,
     IdempotencyKeyForCreateIncomeSource,
