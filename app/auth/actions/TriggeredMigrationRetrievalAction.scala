@@ -64,7 +64,9 @@ class TriggeredMigrationRetrievalAction @Inject()(
             case (false, _) =>
               isItsaStatusVoluntaryOrMandated().flatMap {
                 case Right(false) => confirmIneligibleUser(req, isTriggeredMigrationPage)
-                case Left(errorResult) => Future(Left(errorResult))
+                case Left(errorResult) => {
+                  Future(Left(showErrorPageBasedOnContext(req,"Error retrieving ITSA status during triggered migration retrieval - this could have triggered to prevent an infinite loop")))
+                }
                 case Right(true) =>
                   getYearOfMigration(req).flatMap { taxYearOpt =>
                     isCalculationCrystallised(req, taxYearOpt).flatMap {
