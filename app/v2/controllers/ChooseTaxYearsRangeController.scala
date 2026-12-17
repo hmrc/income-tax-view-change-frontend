@@ -49,7 +49,7 @@ class ChooseTaxYearsRangeController @Inject()(
   }
   private val submitPtaMultipleEnrolmentCall = {
     val submitRoute = routes.ChooseTaxYearsRangeController.submitPtaMultipleEnrolment()
-    Call(submitRoute.method, appConfig.appUrl(submitRoute.url))
+    Call(submitRoute.method, s"${appConfig.hubBasePath}${submitRoute.url}")
   }
 
   private def migrationYear(user: MtdItUser[_])(implicit hc: HeaderCarrier): Future[Int] =
