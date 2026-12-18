@@ -61,10 +61,10 @@ class ChooseTaxYearsRangeController @Inject()(
     
   private def taxYearRangeLabels(yearOfMigration: Int): TaxYearRangeLabels =
     TaxYearRangeLabels(
-      mtdFromYear = yearOfMigration.toString,
-      mtdToYear = (yearOfMigration + 1).toString,
-      saFromYear = (yearOfMigration - 1).toString,
-      saToYear = yearOfMigration.toString
+      mtdFromYear = (yearOfMigration - 1).toString,
+      mtdToYear = yearOfMigration.toString,
+      saFromYear = (yearOfMigration - 2).toString,
+      saToYear = (yearOfMigration - 1).toString
     )
 
   private def renderView(
