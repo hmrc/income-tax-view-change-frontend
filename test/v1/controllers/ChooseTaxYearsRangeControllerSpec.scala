@@ -54,6 +54,8 @@ class ChooseTaxYearsRangeControllerSpec extends MockAuthActions with MockYearOfM
       val result = controller.show()(fakeGetRequestBasedOnMTDUserType(MTDIndividual))
 
       status(result) shouldBe OK
+      contentAsString(result) should include("2018 to 2019 and earlier")
+      contentAsString(result) should include("2019 to 2020 onwards")
     }
 
     "render the page without an SA enrolment" in {
@@ -65,6 +67,8 @@ class ChooseTaxYearsRangeControllerSpec extends MockAuthActions with MockYearOfM
       val result = controller.show()(fakeGetRequestBasedOnMTDUserType(MTDIndividual))
 
       status(result) shouldBe OK
+      contentAsString(result) should include("2018 to 2019 and earlier")
+      contentAsString(result) should include("2019 to 2020 onwards")
     }
   }
 
@@ -82,6 +86,11 @@ class ChooseTaxYearsRangeControllerSpec extends MockAuthActions with MockYearOfM
 
       status(result) shouldBe SEE_OTHER
       redirectLocation(result) shouldBe Some(v1.controllers.newHomePage.routes.HandleYourTasksController.show().url)
+      verifyExtendedAudit(ChooseTaxYearsRangeSubmittedAuditModel(
+        taxYearsPresented = Seq("2017 to 2018 onwards", "2016 to 2017 and earlier"),
+        taxYearRangeSelected = ChooseTaxYearsRangeForm.mtdOption,
+        taxYearRadioSelected = "2017 to 2018 onwards"
+      ))
     }
 
     "redirect to your-tasks when MTD onwards option is selected" in {
@@ -98,9 +107,9 @@ class ChooseTaxYearsRangeControllerSpec extends MockAuthActions with MockYearOfM
       status(result) shouldBe SEE_OTHER
       redirectLocation(result) shouldBe Some(v1.controllers.newHomePage.routes.HandleYourTasksController.show().url)
       verifyExtendedAudit(ChooseTaxYearsRangeSubmittedAuditModel(
-        taxYearsPresented = Seq("2018 to 2019 onwards", "2017 to 2018 and earlier"),
+        taxYearsPresented = Seq("2017 to 2018 onwards", "2016 to 2017 and earlier"),
         taxYearRangeSelected = ChooseTaxYearsRangeForm.mtdOption,
-        taxYearRadioSelected = "2018 to 2019 onwards"
+        taxYearRadioSelected = "2017 to 2018 onwards"
       ))
     }
 
@@ -117,9 +126,9 @@ class ChooseTaxYearsRangeControllerSpec extends MockAuthActions with MockYearOfM
       status(result) shouldBe SEE_OTHER
       redirectLocation(result) shouldBe Some(appConfig.saViewLandPService(testSaUtr))
       verifyExtendedAudit(ChooseTaxYearsRangeSubmittedAuditModel(
-        taxYearsPresented = Seq("2020 to 2021 onwards", "2019 to 2020 and earlier"),
+        taxYearsPresented = Seq("2019 to 2020 onwards", "2018 to 2019 and earlier"),
         taxYearRangeSelected = ChooseTaxYearsRangeForm.legacyOption,
-        taxYearRadioSelected = "2019 to 2020 and earlier"
+        taxYearRadioSelected = "2018 to 2019 and earlier"
       ))
     }
 
@@ -166,9 +175,9 @@ class ChooseTaxYearsRangeControllerSpec extends MockAuthActions with MockYearOfM
       status(result) shouldBe SEE_OTHER
       redirectLocation(result) shouldBe Some(v1.controllers.newHomePage.routes.HandleYourTasksController.show().url)
       verifyExtendedAudit(ChooseTaxYearsRangeSubmittedAuditModel(
-        taxYearsPresented = Seq("2018 to 2019 onwards", "2017 to 2018 and earlier"),
+        taxYearsPresented = Seq("2017 to 2018 onwards", "2016 to 2017 and earlier"),
         taxYearRangeSelected = ChooseTaxYearsRangeForm.mtdOption,
-        taxYearRadioSelected = "2018 to 2019 onwards"
+        taxYearRadioSelected = "2017 to 2018 onwards"
       ))
     }
 
