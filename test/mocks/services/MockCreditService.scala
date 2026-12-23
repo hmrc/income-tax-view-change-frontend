@@ -16,6 +16,7 @@
 
 package mocks.services
 
+import models.creditsandrefunds.CreditsModel
 import org.mockito.Mockito.*
 import org.scalatest.BeforeAndAfterEach
 import services.CreditService
@@ -30,4 +31,12 @@ trait MockCreditService extends UnitSpec with BeforeAndAfterEach {
     reset(mockCreditService)
   }
 
+  val creditsModel: CreditsModel = CreditsModel(availableCreditForRepayment = BigDecimal(1_000),
+    allocatedCreditForFutureCharges = BigDecimal(0),
+    unallocatedCredit = BigDecimal(0),
+    totalCredit = BigDecimal(1_000),
+    firstPendingAmountRequested = None,
+    secondPendingAmountRequested = None,
+    transactions = List.empty)
+  
 }
